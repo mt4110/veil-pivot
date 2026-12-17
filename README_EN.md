@@ -2,7 +2,7 @@
 
 [日本語](README.md) · [Design](DESIGN.md) · [Development](docs/development.md) · [Verification plan](docs/verification.md) · [Implementation guide](IMPLEMENTATION_PROMPT.md) · [MIT](LICENSE)
 
-**Someone is already inside the VPN. Can they read business data? Can you restore the last backup somewhere else?**
+Someone is already inside the VPN. Can they read business data? Can you restore the last backup somewhere else?
 
 Veil Pivot is an isolated lab that compares a perimeter network with per-application authorization. Each trial connects an access decision to its audit records and the bytes recovered from a backup.
 
@@ -15,6 +15,8 @@ GitHub v0.1.0 distributes the MIT-licensed source. Follow the [lab setup](lab/RE
 ## Check the workspace
 
 Use rustup to install the pinned toolchain and fetch locked dependencies once. The local checks run offline without Docker.
+
+For the pre-commit OSV-Scanner update and Markdown checks, see the [contribution guide](CONTRIBUTING.md#in-english).
 
 ```sh
 rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt --no-self-update

@@ -2,7 +2,7 @@
 
 [English](README_EN.md) · [設計書](DESIGN.md) · [開発環境と依存検査](docs/development.md) · [検証計画](docs/verification.md) · [実装の手順](IMPLEMENTATION_PROMPT.md) · [MIT](LICENSE)
 
-**VPN の内側に入られた。業務データは読めるか。最後のバックアップを、別の場所に戻せるか。**
+VPN の内側に入られた。業務データは読めるか。最後のバックアップを、別の場所に戻せるか。
 
 Veil Pivot は、接続済みの位置を出発点に、境界型とアプリごとに認可する構成を比べる閉域実験ツールです。どの要求をどこで止めたか、何が監査に残ったか、復元して内容が一致したかを、同じ試行番号から追います。
 
@@ -22,6 +22,8 @@ rustup run 1.100.1 cargo run --locked --offline -p veil-pivot -- --version
 ```
 
 検査は依存方向、ワーカーとホストの機能分離、整形、Clippy、テストを確認します。最新の脆弱性情報を取得する監査は [別の手順](docs/development.md) です。
+
+コミット前のOSV-Scanner更新とMarkdown検査は [貢献手順](CONTRIBUTING.md#コミット前にosv-scannerを最新版に更新) を参照してください。
 
 ## 最新版が変わっていても、元に戻せるか
 

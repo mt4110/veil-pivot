@@ -1,0 +1,3 @@
+[global]
+# Japanese prose, URLs, and technical tables can exceed 80 columns.
+disable = ["MD013"]

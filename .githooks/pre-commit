@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+umask 077
+repo=$(git rev-parse --show-toplevel)
+cd "$repo"
+
+if test -x "$repo/.tools-cache/rumdl/bin/rumdl"; then
+    linter="$repo/.tools-cache/rumdl/bin/rumdl"
+else
+    linter=$(command -v rumdl) || {
+        printf '%s\n' 'Install rumdl before committing. See CONTRIBUTING.md.' >&2
+        exit 1
+    }
+fi
+
+snapshot=$(mktemp -d "${TMPDIR:-/tmp}/veil-pivot-index.XXXXXXXX")
+trap 'rm -rf -- "$snapshot"' EXIT
+trap 'exit 1' HUP INT TERM
+git checkout-index --all --prefix="$snapshot/"
+sh "$repo/scripts/osv-scan.sh" "$snapshot"
+cd "$snapshot"
+"$linter" check --config .rumdl.toml .

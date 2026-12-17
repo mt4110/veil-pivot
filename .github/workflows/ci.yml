@@ -9,6 +9,34 @@ permissions:
   contents: read
 
 jobs:
+  dependency-and-markdown:
+    name: OSV and Markdown
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          clean: false
+
+      - name: Scan Cargo.lock with the latest stable OSV-Scanner
+        run: sh scripts/osv-scan.sh
+
+      - name: Lint Markdown with rumdl
+        shell: bash
+        run: |
+          work=$(mktemp -d "$RUNNER_TEMP/veil-pivot-rumdl.XXXXXXXX")
+          asset=rumdl-v0.4.2-x86_64-unknown-linux-gnu.tar.gz
+          archive="$work/$asset"
+          curl -q --fail --silent --show-error --location --proto '=https' \
+            --proto-redir '=https' --connect-timeout 10 --max-time 60 \
+            --output "$archive" "https://github.com/rvben/rumdl/releases/download/v0.4.2/$asset"
+          printf '%s  %s\n' 7aca5b15811abc34ce1a235d73b0936900a37dd09b639604f874f7d350610a92 "$archive" |
+            sha256sum -c -
+          tar -xOf "$archive" rumdl > "$work/rumdl"
+          chmod 700 "$work/rumdl"
+          "$work/rumdl" check --config .rumdl.toml .
+
   linux:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

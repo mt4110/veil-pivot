@@ -15,6 +15,8 @@ git config --local core.hooksPath .githooks
 
 pre-commit は実行ごとに [OSV-Scannerの公式リリース](https://github.com/google/osv-scanner/releases/latest) から最新安定版を確認し、SHA-256 を照合してから起動します。同じ版は照合済みキャッシュを再利用します。検査対象はステージ済みの `Cargo.lock` と、`rumdl` が扱う Markdown です。最新版の確認・取得・照合に失敗した場合や、どちらかの検査に失敗した場合はコミットを止めます。このフックは開発環境で使います。
 
+GitHub Actions はプルリクエストと `main` への push で、同じ更新・検査スクリプトと `osv-scanner.toml` を使います。Markdown には `rumdl` v0.4.2 と同じ `.rumdl.toml` を使います。どちらかが失敗するとCIも失敗します。
+
 `Cargo.lock` の検査は `scratch` イメージ内の静的 worker が使う Rust の依存にも適用されます。コンテナにOSパッケージの台帳はありません。
 
 ### すぐに修正できない脆弱性
@@ -38,5 +40,7 @@ PR では変更の目的、検証した環境と項目、未実施の項目を�
 ## In English
 
 A clone's pre-commit hook needs `curl`, `jq`, and the Rust Markdown linter `rumdl`. Use the two setup commands above. The hook checks the latest stable OSV-Scanner release on each run, verifies its SHA-256, scans the staged `Cargo.lock`, and lints the staged Markdown. A failed check stops the commit. For a temporary exception, add the advisory ID, an expiry date and a reason with the mitigation and tracking issue to [osv-scanner.toml](osv-scanner.toml).
+
+On pull requests and pushes to `main`, GitHub Actions runs the same OSV update and scan script with `osv-scanner.toml` and lints Markdown with `rumdl` v0.4.2 and `.rumdl.toml`. Either failure fails CI.
 
 A useful design report names a mask, lane and row, gives the expected decision, and points to the conflicting rule or example. Synthetic examples only. Keep the Japanese and English summaries in sync. Use Rust and supporting Shell without Python dependencies in the development or execution path. List tests performed and any gaps. Please report security-sensitive findings [privately](SECURITY.md).

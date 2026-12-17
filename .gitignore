@@ -1,0 +1,25 @@
+# Cargo.lock is tracked for this application workspace.
+/target/
+**/*.rs.bk
+
+# Local lab outputs, image archives and advisory cache.
+/out/
+/tmp/
+/lab/dist/
+/.osv-cache/
+/.tools-cache/
+*.log
+
+# Local design drafts and obsolete filename.
+/design_prompt.md
+/docs/attack-defense-simulation.md
+/REAEME_EN.md
+
+# Local settings and credentials.
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+*.swp

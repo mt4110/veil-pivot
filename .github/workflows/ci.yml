@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          clean: false
+
+      - name: Prepare Rust toolchains and locked dependencies
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --no-self-update --profile minimal \
+            --component clippy,rustfmt --target x86_64-unknown-linux-musl
+          rustup toolchain install 1.95.0 --no-self-update --profile minimal
+          cargo fetch --locked
+
+      - name: Check advisories, licenses, bans and sources
+        run: sh scripts/audit.sh
+
+      - name: Check formatting, lints, tests and architecture
+        run: sh scripts/check.sh
+
+      - name: Build the worker separately and verify static linkage
+        run: |
+          cargo build --release --locked --offline --target x86_64-unknown-linux-musl -p pivot-worker
+          worker=target/x86_64-unknown-linux-musl/release/pivot-worker
+          headers=$(LC_ALL=C readelf --wide --program-headers --dynamic "$worker")
+          if [[ "$headers" != *LOAD* || "$headers" == *INTERP* || "$headers" == *NEEDED* ]]; then
+            echo "Expected a statically linked pivot-worker executable" >&2
+            exit 1
+          fi
+
+      - name: Test the minimum supported Rust version
+        run: rustup run 1.95.0 cargo test --workspace --locked --offline

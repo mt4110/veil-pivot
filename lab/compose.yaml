@@ -1,0 +1,29 @@
+# Inert until a separately reviewed local image is registered in images.lock.
+services:
+  worker:
+    image: veil-pivot-worker:local-v1
+    pull_policy: never
+    entrypoint: ["/pivot-worker"]
+    user: "65532:65532"
+    network_mode: none
+    ipc: none
+    cgroup: private
+    read_only: true
+    privileged: false
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - "/lab:rw,nosuid,nodev,noexec,mode=0700,uid=65532,gid=65532,size=134217728,nr_inodes=32768"
+    stdin_open: true
+    tty: false
+    init: false
+    restart: "no"
+    logging:
+      driver: none
+    cpus: 1.0
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 32
+    ulimits:
+      core: {soft: 0, hard: 0}
+      nofile: {soft: 128, hard: 128}

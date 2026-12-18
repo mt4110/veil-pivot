@@ -1,6 +1,6 @@
 # 構成Bと本番サービスの対応
 
-[概要](../README.md) · [設計と判定条件](../DESIGN.md)
+[概要](../README.md)
 
 **Cloudflare One の無料枠だけで構成Bの全条件は満たせない。** [Free の上限は50ユーザー](https://www.cloudflare.com/plans/zero-trust-services/)で、[Access の mTLS](https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/mutual-tls-authentication/) は Zero Trust の従量課金プランまたは Enterprise が必要になる。ゾーン単位の mTLS とは提供条件が異なる。
 

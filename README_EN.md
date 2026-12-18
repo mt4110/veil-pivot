@@ -1,6 +1,6 @@
 # veil-pivot
 
-[日本語](README.md) · [Design](DESIGN.md) · [Development](docs/development.md) · [Verification plan](docs/verification.md) · [Implementation guide](IMPLEMENTATION_PROMPT.md) · [MIT](LICENSE)
+[日本語](README.md) · [Development](docs/development.md) · [Verification plan](docs/verification.md) · [Implementation guide](IMPLEMENTATION_PROMPT.md) · [MIT](LICENSE)
 
 Someone is already inside the VPN. Can they read business data? Can you restore the last backup somewhere else?
 
@@ -38,7 +38,7 @@ Keep the storage preconditions fixed and vary two controls independently. Each e
 | No | Yes | **1/3** | **3/3** |
 | No | No | 0/3 | 0/3 |
 
-The first two rows hide the effect of retention. In the third, two new versions become current while all three originals remain recoverable. The lab checks **current contents, retained originals and restored copies** separately. The [design](DESIGN.md) specifies the exact bytes and SHA-256 digests.
+The first two rows hide the effect of retention. In the third, two new versions become current while all three originals remain recoverable. The lab checks **current contents, retained originals and restored copies** separately.
 
 ## What can the entry role reach?
 
@@ -81,6 +81,6 @@ The reports are written to `out/study-01/report.md` and `report.json`. Use SIGIN
 
 The model uses built-in synthetic fixtures only. It accepts no real destinations, credentials, sessions or backup paths. It models VPN entry, identity and storage controls as policy decisions. It cannot establish vendor security, real incident probabilities or recovery times. The [production mapping](docs/production-map.md) explains what to check separately.
 
-The Rust workspace separates pure evaluation, evidence, the isolated worker and the CLI. Shell is reserved for supporting tasks. The detailed specifications are in Japanese.
+The Rust workspace separates pure evaluation, evidence, the isolated worker and the CLI. Shell is reserved for supporting tasks.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT License](LICENSE)

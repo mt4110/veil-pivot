@@ -1,6 +1,6 @@
 # 判定、監査、復元の証拠 v1
 
-[設計本編](../DESIGN.md) · [Linux 隔離](isolation.md) · [受入試験](verification.md)
+[概要](../README.md) · [Linux 隔離](isolation.md) · [受入試験](verification.md)
 
 行番号、キー、構成は本編 §1–9 の定義を使う。**事前の予測、実際の処理結果、監査で観測できた内容**を別の値として扱う。時刻を含む例は形式を説明するための架空値である。
 

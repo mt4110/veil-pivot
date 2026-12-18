@@ -1,6 +1,6 @@
 # 開発環境と依存検査
 
-[README](../README.md) · [設計書](../DESIGN.md) · [実装の手順](../IMPLEMENTATION_PROMPT.md) · [受入試験](verification.md)
+[README](../README.md) · [実装の手順](../IMPLEMENTATION_PROMPT.md) · [受入試験](verification.md)
 
 ビルド、CLI の `plan` とオフライン検査は Docker なしで実行できる。閉域ラボの実機手順は [ラボの準備](../lab/README.md) と [検証記録](verification.md) を参照。
 

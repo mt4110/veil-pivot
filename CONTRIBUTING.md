@@ -1,6 +1,6 @@
 # 貢献方法
 
-[日本語](README.md) · [English](README_EN.md) · [設計書](DESIGN.md) · [安全上の報告](SECURITY.md)
+[日本語](README.md) · [English](README_EN.md) · [安全上の報告](SECURITY.md)
 
 [開発環境と依存検査](docs/development.md) に従って準備し、変更前後に `sh scripts/check.sh` を実行してください。設計への貢献では、**同じ条件を二人が読んで異なる判定を出せる例**が特に役に立ちます。式、試行表、報告のどこに差があるかを示してください。
 
